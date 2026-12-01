@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akhil Nagamani | Portfolio</title>
+<meta name="description" content="Portfolio of Akhil Nagamani, B.Tech ECE graduate, data analyst, business analyst and founder.">
+<style>
+:root{
+  --lime:#a8e10c;
+  --lime-dark:#7fb800;
+  --ink:#101613;
+  --bg:#f7f8f3;
+  --surface:#ffffff;
+  --surface-2:#eef1e6;
+  --text:#161a15;
+  --muted:#5a6357;
+  --border:#dfe4d6;
+  --shadow:0 10px 30px rgba(16,22,19,.10);
+}
+[data-theme="dark"]{
+  --bg:#0e120d;
+  --surface:#161c14;
+  --surface-2:#1e261b;
+  --text:#eef3e6;
+  --muted:#a9b39f;
+  --border:#2b3527;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.6;
+  transition:background .3s ease,color .3s ease;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+section{padding:84px 0}
+h2{font-size:2rem;letter-spacing:-.5px;margin-bottom:8px}
+.section-sub{color:var(--muted);max-width:640px;margin-bottom:36px}
+.accent{color:var(--lime-dark)}
+[data-theme="dark"] .accent{color:var(--lime)}
+
+/* Nav */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;font-size:1.25rem;letter-spacing:-.5px}
+.logo span{color:var(--lime-dark)}
+[data-theme="dark"] .logo span{color:var(--lime)}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{font-size:.95rem;color:var(--muted)}
+.nav-links a:hover{color:var(--text)}
+.btn{
+  display:inline-block;background:var(--lime);color:#101613;
+  font-weight:700;padding:10px 20px;border-radius:999px;border:0;cursor:pointer;
+  font-size:.95rem;transition:transform .15s ease,box-shadow .15s ease;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(127,184,0,.35)}
+.nav-btn{padding:8px 18px}
+.theme-btn{
+  background:var(--surface-2);color:var(--text);border:1px solid var(--border);
+  border-radius:999px;padding:7px 14px;cursor:pointer;font-size:.9rem;
+}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:130px 0 80px;overflow:hidden}
+#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center;width:100%}
+.hero h1{font-size:3.4rem;line-height:1.05;letter-spacing:-1.5px}
+.hero h1 .accent{display:block}
+.hero .degree{font-size:1.15rem;color:var(--muted);margin:16px 0 8px}
+.hero .tagline{font-size:1.05rem;max-width:520px;margin-bottom:28px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn-ghost{
+  display:inline-block;padding:10px 20px;border-radius:999px;font-weight:700;
+  border:1.5px solid var(--border);background:var(--surface);font-size:.95rem;
+}
+.profile-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:20px;
+  box-shadow:var(--shadow);padding:22px;max-width:340px;width:100%;
+  justify-self:end;
+}
+.profile-head{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.avatar{
+  width:72px;height:72px;border-radius:16px;background:#101613;color:var(--lime);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.7rem;font-weight:800;flex-shrink:0;border:2px solid var(--lime);
+}
+.profile-head h3{font-size:1.2rem;line-height:1.25}
+.profile-head p{color:var(--muted);font-size:.9rem}
+.mini-stats{display:flex;gap:10px;margin-bottom:16px}
+.mini-stat{flex:1;background:var(--surface-2);border-radius:12px;padding:10px 8px;text-align:center}
+.mini-stat b{display:block;font-size:1.05rem}
+.mini-stat span{font-size:.72rem;color:var(--muted);line-height:1.2;display:block}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:.82rem}
+
+/* About counters */
+.counters{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.counter{
+  background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  padding:28px 18px;text-align:center;box-shadow:var(--shadow);
+}
+.counter b{font-size:2.1rem;display:block;color:var(--lime-dark)}
+[data-theme="dark"] .counter b{color:var(--lime)}
+.counter span{color:var(--muted);font-size:.95rem}
+.about-text{max-width:720px;color:var(--muted);margin-bottom:36px;font-size:1.08rem}
+
+/* Skills tabs */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.tab{
+  padding:10px 20px;border-radius:999px;border:1.5px solid var(--border);
+  background:var(--surface);cursor:pointer;font-weight:700;font-size:.95rem;color:var(--text);
+}
+.tab.active{background:var(--lime);border-color:var(--lime);color:#101613}
+.tab-panel{display:none;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+.tab-panel.active{display:block}
+.skill-list{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 28px}
+.skill-list li{display:flex;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px dashed var(--border)}
+.skill-list li:last-child{border-bottom:0}
+.level{font-size:.82rem;font-weight:700;color:var(--lime-dark);white-space:nowrap}
+[data-theme="dark"] .level{color:var(--lime)}
+.tab-note{margin-top:18px;color:var(--muted);font-size:.95rem}
+
+/* Work cards */
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;perspective:1200px}
+.work-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;
+  box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease;
+  transform-style:preserve-3d;will-change:transform;
+}
+.work-card img{width:100%;height:190px;object-fit:cover}
+.work-body{padding:22px}
+.work-body h3{font-size:1.3rem;margin-bottom:4px}
+.work-meta{font-size:.85rem;color:var(--muted);margin-bottom:10px}
+.work-body p{font-size:.96rem;color:var(--muted);margin-bottom:14px}
+.pill{
+  display:inline-block;background:var(--lime);color:#101613;font-weight:700;
+  font-size:.78rem;border-radius:999px;padding:4px 12px;margin-bottom:10px;
+}
+.pill.soft{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+.work-points{list-style:none;font-size:.93rem}
+.work-points li{padding-left:18px;position:relative;margin-bottom:6px;color:var(--muted)}
+.work-points li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--lime-dark)}
+
+/* Journey */
+.timeline{position:relative;padding-left:28px;border-left:2px solid var(--border)}
+.t-item{position:relative;padding-bottom:34px}
+.t-item:last-child{padding-bottom:0}
+.t-item::before{
+  content:"";position:absolute;left:-35px;top:6px;width:12px;height:12px;
+  border-radius:50%;background:var(--lime);border:2px solid var(--bg);
+  box-shadow:0 0 0 2px var(--lime);
+}
+.t-item h3{font-size:1.15rem}
+.t-date{font-size:.85rem;color:var(--lime-dark);font-weight:700;margin-bottom:4px}
+[data-theme="dark"] .t-date{color:var(--lime)}
+.t-item p{color:var(--muted);max-width:640px}
+
+/* Contact */
+.contact-box{
+  background:var(--surface);border:1px solid var(--border);border-radius:20px;
+  padding:36px;box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+}
+.contact-item b{display:block;margin-bottom:4px}
+.contact-item a{color:var(--lime-dark);font-weight:700;word-break:break-all}
+[data-theme="dark"] .contact-item a{color:var(--lime)}
+.contact-item p{color:var(--muted);font-size:.92rem}
+footer{padding:28px 0 40px;text-align:center;color:var(--muted);font-size:.9rem}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .profile-card{justify-self:start}
+  .counters{grid-template-columns:repeat(2,1fr)}
+  .work-grid{grid-template-columns:1fr}
+  .contact-box{grid-template-columns:1fr}
+  .hero h1{font-size:2.5rem}
+  .skill-list{grid-template-columns:1fr}
+  .nav-links a{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#home">Akhil<span>.</span></a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#journey">Journey</a>
+      <button class="theme-btn" id="themeToggle" type="button">Dark mode</button>
+      <a class="btn nav-btn" href="#contact">Contact Me</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <canvas id="bg3d"></canvas>
+    <div class="wrap">
+      <div>
+        <h1>Akhil Nagamani<span class="accent">Data, strategy and execution.</span></h1>
+        <p class="degree">B.Tech ECE, Vignan's Foundation for Science, Technology and Research, 2022 to July 2026, CGPA 7.01</p>
+        <p class="tagline">I am a fresher who learns by building. I turn data into clear reports and dashboards, and I like work where strategy, operations and execution come together.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#contact">Contact Me</a>
+          <a class="btn-ghost" href="#work">See my work</a>
+        </div>
+      </div>
+      <div class="profile-card">
+        <div class="profile-head">
+          <div class="avatar">AN</div>
+          <div>
+            <h3>Akhil Nagamani</h3>
+            <p>B.Tech ECE, Vignan's<br>Class of 2026, CGPA 7.01</p>
+          </div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat"><b>50+</b><span>Bookings</span></div>
+          <div class="mini-stat"><b>₹15L</b><span>Sponsorship</span></div>
+          <div class="mini-stat"><b>150</b><span>Team Led</span></div>
+        </div>
+        <div class="tags">
+          <span class="tag">Power BI</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Strategy</span>
+          <span class="tag">Operations</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <p class="section-sub">A short note on what I have built and what I can do.</p>
+      <p class="about-text">I recently completed my B.Tech in Electronics and Communication Engineering from Vignan's. I founded DAMASA, a digital marketplace for local contractors, where I handled strategy, operations, partnerships and execution with a small team and tight resources. I am now building SYN, an intentional connections platform. My strongest skills are SQL, Excel and Power BI, and I am learning Python. I enjoy work that mixes analysis with ownership.</p>
+      <div class="counters">
+        <div class="counter"><b><span class="count" data-target="50">0</span>+</b><span>Service bookings</span></div>
+        <div class="counter"><b>₹<span class="count" data-target="15">0</span>L</b><span>Sponsorship raised</span></div>
+        <div class="counter"><b><span class="count" data-target="30">0</span>+</b><span>Events conducted</span></div>
+        <div class="counter"><b><span class="count" data-target="150">0</span></b><span>Team members led</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <p class="section-sub">Four tracks I am applying for, and what I bring to each one.</p>
+      <div class="tabs" role="tablist">
+        <button class="tab active" type="button" data-tab="da">Data Analytics</button>
+        <button class="tab" type="button" data-tab="ba">Business Analyst</button>
+        <button class="tab" type="button" data-tab="fo">Founder's Office</button>
+        <button class="tab" type="button" data-tab="cs">Creative Strategy</button>
+      </div>
+      <div class="tab-panel active" id="tab-da">
+        <ul class="skill-list">
+          <li><span>SQL</span><span class="level">Strong</span></li>
+          <li><span>Microsoft Excel</span><span class="level">Strong</span></li>
+          <li><span>Power BI</span><span class="level">Strong</span></li>
+          <li><span>Python</span><span class="level">Beginner</span></li>
+          <li><span>Data cleaning and reporting</span><span class="level">Strong</span></li>
+          <li><span>Dashboards and MIS</span><span class="level">Strong</span></li>
+        </ul>
+        <p class="tab-note">I built CaseIQ, an AI business detective system that analyses more than 5,000 sales records to find anomalies, low margin products and underperforming regions.</p>
+      </div>
+      <div class="tab-panel" id="tab-ba">
+        <ul class="skill-list">
+          <li><span>Requirements gathering</span><span class="level">Core</span></li>
+          <li><span>Process mapping</span><span class="level">Core</span></li>
+          <li><span>Documentation and tracking</span><span class="level">Core</span></li>
+          <li><span>Data led reporting</span><span class="level">Core</span></li>
+          <li><span>Stakeholder coordination</span><span class="level">Core</span></li>
+          <li><span>SQL and Excel analysis</span><span class="level">Strong</span></li>
+        </ul>
+        <p class="tab-note">I like structured problems: understand the ask, map the process, check the data, and write it down clearly so a team can act on it.</p>
+      </div>
+      <div class="tab-panel" id="tab-fo">
+        <ul class="skill-list">
+          <li><span>Strategy and planning</span><span class="level">Core</span></li>
+          <li><span>Operations and execution</span><span class="level">Core</span></li>
+          <li><span>Partnerships and outreach</span><span class="level">Core</span></li>
+          <li><span>Sponsorship and fundraising</span><span class="level">Core</span></li>
+          <li><span>Team coordination</span><span class="level">Core</span></li>
+          <li><span>Research and documentation</span><span class="level">Core</span></li>
+        </ul>
+        <p class="tab-note">At DAMASA I handled strategy, operations, partnerships and execution. At Vignan's E Cell I led sponsorship for our national fest and handled a team of 150 members.</p>
+      </div>
+      <div class="tab-panel" id="tab-cs">
+        <ul class="skill-list">
+          <li><span>Positioning and research</span><span class="level">Core</span></li>
+          <li><span>Growth strategy</span><span class="level">Core</span></li>
+          <li><span>Brand and content thinking</span><span class="level">Core</span></li>
+          <li><span>Data led decision making</span><span class="level">Core</span></li>
+          <li><span>Power BI and SQL</span><span class="level">Strong</span></li>
+          <li><span>Python</span><span class="level">Beginner</span></li>
+        </ul>
+        <p class="tab-note">I enjoy using creative skills to build strategies that help a company grow, with numbers behind every idea.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Selected Work</h2>
+      <p class="section-sub">Three projects I built and what each one taught me.</p>
+      <div class="work-grid">
+        <article class="work-card" data-tilt>
+          <img src="assets/damasa.webp" alt="DAMASA marketplace illustration showing a phone with local service providers on a map">
+          <div class="work-body">
+            <span class="pill">Startup</span>
+            <h3>DAMASA</h3>
+            <p class="work-meta">Founder, Aug 2025 to Mar 2026</p>
+            <p>A digital marketplace for local contractors, connecting customers with trusted local service providers.</p>
+            <ul class="work-points">
+              <li>50+ service bookings completed</li>
+              <li>Handled strategy, operations, partnerships and execution</li>
+              <li>Built from zero with a small team and tight resources</li>
+            </ul>
+          </div>
+        </article>
+        <article class="work-card" data-tilt>
+          <img src="assets/syn.webp" alt="SYN illustration showing people connected through written thoughts">
+          <div class="work-body">
+            <span class="pill">Implementation Stage</span>
+            <h3>SYN</h3>
+            <p class="work-meta">Founder, In Build</p>
+            <p>An intentional connections platform where people connect through written thoughts, not profiles and photos.</p>
+            <ul class="work-points">
+              <li>AI semantic matching on written thoughts</li>
+              <li>50 to 200 word connection notes and Hashboard</li>
+              <li>Formal Circles with text chat only, no video calls</li>
+            </ul>
+          </div>
+        </article>
+        <article class="work-card" data-tilt>
+          <img src="assets/caseiq.webp" alt="CaseIQ illustration showing a magnifying glass over sales dashboards">
+          <div class="work-body">
+            <span class="pill soft">Analytics Project</span>
+            <h3>CaseIQ</h3>
+            <p class="work-meta">AI Business Detective</p>
+            <p>An AI business detective system that analyses sales records to find what is really going wrong in a business.</p>
+            <ul class="work-points">
+              <li>Analyses more than 5,000 sales records</li>
+              <li>Detects anomalies, low margin products and underperforming regions</li>
+              <li>Built with Python, Pandas and SQL</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="journey">
+    <div class="wrap">
+      <h2>Journey</h2>
+      <p class="section-sub">How I got here, in order.</p>
+      <div class="timeline">
+        <div class="t-item">
+          <p class="t-date">2022 to 2026</p>
+          <h3>B.Tech ECE, Vignan's</h3>
+          <p>B.Tech in Electronics and Communication Engineering at Vignan's Foundation for Science, Technology and Research, CGPA 7.01.</p>
+        </div>
+        <div class="t-item">
+          <p class="t-date">E Cell, Vignan's</p>
+          <h3>Team Representative, E Cell</h3>
+          <p>Led sponsorship for our national fest and handled a team of 150 members, conducting 30+ events.</p>
+        </div>
+        <div class="t-item">
+          <p class="t-date">Aug 2025 to Mar 2026</p>
+          <h3>Founder, DAMASA</h3>
+          <p>Built a digital marketplace for local contractors from zero and completed 50+ service bookings.</p>
+        </div>
+        <div class="t-item">
+          <p class="t-date">In Build</p>
+          <h3>Founder, SYN</h3>
+          <p>Building an intentional connections platform, currently in implementation stage, with AI matching on written thoughts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="section-sub">I am looking for Data Analyst, Business Analyst, Founder's Office and strategy roles across India, and I am happy to relocate.</p>
+      <div class="contact-box">
+        <div class="contact-item">
+          <b>Email</b>
+          <a href="mailto:akhilnagamani77@gmail.com">akhilnagamani77@gmail.com</a>
+          <p>Best way to reach me.</p>
+        </div>
+        <div class="contact-item">
+          <b>Phone</b>
+          <a href="tel:+916302627565">+91 63026 27565</a>
+          <p>Call or WhatsApp.</p>
+        </div>
+        <div class="contact-item">
+          <b>LinkedIn</b>
+          <a href="https://www.linkedin.com/in/akhil-nagamani-5ba424262" target="_blank" rel="noopener">linkedin.com/in/akhil-nagamani-5ba424262</a>
+          <p>Connect with me here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">Built by Akhil Nagamani. Open to Data Analyst, Business Analyst, Founder's Office and strategy roles.</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  /* Theme toggle */
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  var saved = null;
+  try { saved = localStorage.getItem('portfolio-theme'); } catch(e) {}
+  if (saved) { root.setAttribute('data-theme', saved); }
+  function syncLabel(){
+    toggle.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light mode' : 'Dark mode';
+  }
+  syncLabel();
+  toggle.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('portfolio-theme', next); } catch(e) {}
+    syncLabel();
+  });
+
+  /* Skills tabs */
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.classList.remove('active'); });
+      document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+      tab.classList.add('active');
+      document.getElementById('tab-' + tab.getAttribute('data-tab')).classList.add('active');
+    });
+  });
+
+  /* 3D tilt cards */
+  document.querySelectorAll('[data-tilt]').forEach(function(card){
+    card.addEventListener('mousemove', function(e){
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = 'rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 8) + 'deg) translateY(-4px)';
+    });
+    card.addEventListener('mouseleave', function(){
+      card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+  });
+
+  /* Animated counters */
+  var counters = document.querySelectorAll('.count');
+  var seen = new WeakSet();
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      if (seen.has(el)) return;
+      seen.add(el);
+      var target = parseInt(el.getAttribute('data-target'), 10);
+      var start = null;
+      function step(ts){
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / 1200, 1);
+        el.textContent = Math.round(target * p);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(function(c){ observer.observe(c); });
+
+  /* Three.js hero scene: floating particles and a wireframe shape */
+  try {
+    var canvas = document.getElementById('bg3d');
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(60, 1, 0.1, 100);
+    camera.position.z = 9;
+
+    function resize(){
+      var w = canvas.clientWidth || window.innerWidth;
+      var h = canvas.clientHeight || window.innerHeight;
+      renderer.setSize(w, h, false);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    var geo = new THREE.BufferGeometry();
+    var count = 420;
+    var pos = new Float32Array(count * 3);
+    for (var i = 0; i < count * 3; i++) { pos[i] = (Math.random() - 0.5) * 22; }
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    var mat = new THREE.PointsMaterial({ color: 0x7fb800, size: 0.07, transparent: true, opacity: 0.75 });
+    var points = new THREE.Points(geo, mat);
+    scene.add(points);
+
+    var shape = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(2.1, 1),
+      new THREE.MeshBasicMaterial({ color: 0xa8e10c, wireframe: true, transparent: true, opacity: 0.35 })
+    );
+    shape.position.x = 4.6;
+    shape.position.y = 0.4;
+    scene.add(shape);
+
+    var ring = new THREE.Mesh(
+      new THREE.TorusGeometry(3.1, 0.02, 8, 90),
+      new THREE.MeshBasicMaterial({ color: 0x7fb800, transparent: true, opacity: 0.4 })
+    );
+    ring.position.x = 4.6;
+    ring.position.y = 0.4;
+    ring.rotation.x = Math.PI / 3;
+    scene.add(ring);
+
+    var mouseX = 0, mouseY = 0;
+    window.addEventListener('mousemove', function(e){
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    function animate(){
+      requestAnimationFrame(animate);
+      points.rotation.y += 0.0006;
+      points.rotation.x += 0.0002;
+      shape.rotation.x += 0.002;
+      shape.rotation.y += 0.003;
+      ring.rotation.z += 0.0015;
+      camera.position.x += (mouseX * 0.6 - camera.position.x) * 0.03;
+      camera.position.y += (-mouseY * 0.4 - camera.position.y) * 0.03;
+      camera.lookAt(0, 0, 0);
+      renderer.render(scene, camera);
+    }
+    animate();
+  } catch(err) {
+    var c = document.getElementById('bg3d');
+    if (c) c.style.display = 'none';
+  }
+})();
+</script>
+</body>
+</html>
